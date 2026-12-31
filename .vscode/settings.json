@@ -1,6 +1,6 @@
 {
   // Interpreter: the project venv created by `uv sync`.
-  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
   "python.terminal.activateEnvironment": true,
 
   // Tests: pytest, configured in pyproject.toml.

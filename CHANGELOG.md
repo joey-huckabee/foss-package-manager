@@ -16,3 +16,7 @@ All notable changes to this project are recorded here. The format follows
 - VS Code workspace settings, launch configurations, and recommended extensions
   in `.vscode/`, matching the ruff, mypy, pytest, and LF line-ending setup.
 - Repository rules in `AGENTS.md`, imported by `CLAUDE.md`.
+
+### Fixed
+
+- VS Code uses the project virtual environment on Linux, macOS, and Windows.
