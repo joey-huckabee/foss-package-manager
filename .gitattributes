@@ -1,0 +1,18 @@
+# Store text with LF line endings in the repository and in working trees,
+# regardless of each contributor's core.autocrlf setting.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary data: never normalize or diff as text.
+*.bin binary
+*.zip binary
+*.exe binary
+*.dll binary
+*.accdb binary
+*.png binary
+*.jpg binary
+*.pdf binary
