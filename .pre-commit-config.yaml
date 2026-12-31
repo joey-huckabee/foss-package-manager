@@ -1,0 +1,62 @@
+# Install once per clone:  uv run pre-commit install
+# Run on everything:       uv run pre-commit run --all-files
+# Run the tests:           uv run pre-commit run pytest --hook-stage pre-push --all-files
+minimum_pre_commit_version: "4.0.0"
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # Line endings: the repository stores LF only (see .gitattributes).
+      # Any CRLF fails the commit and is rewritten to LF; re-stage and commit again.
+      - id: mixed-line-ending
+        args: [--fix=lf]
+        exclude: '\.(bat|cmd|ps1)$'
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      # Main is protected: block local commits made directly on it.
+      - id: no-commit-to-branch
+        args: [--branch, main]
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+      - id: check-ast
+      - id: debug-statements
+      - id: check-toml
+      - id: check-yaml
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.14.0
+    hooks:
+      # Keep uv.lock in step with pyproject.toml.
+      - id: uv-lock
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.5.0
+    hooks:
+      - id: mypy
+        files: ^foss_package_manager/
+
+  - repo: local
+    hooks:
+      # Validation is local (no hosted CI yet): run the tests before every push.
+      - id: pytest
+        name: pytest
+        entry: pytest
+        language: python
+        additional_dependencies: [pytest>=9.2]
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
