@@ -1,0 +1,51 @@
+{
+  // Interpreter: the project venv created by `uv sync`.
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+  "python.terminal.activateEnvironment": true,
+
+  // Tests: pytest, configured in pyproject.toml.
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests"],
+
+  // Formatting and linting: ruff, matching the pre-commit hooks.
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    },
+    "editor.rulers": [100]
+  },
+  "ruff.importStrategy": "fromEnvironment",
+
+  // Type checking: mypy with the settings in pyproject.toml.
+  "mypy-type-checker.importStrategy": "fromEnvironment",
+  "mypy-type-checker.args": ["--config-file=pyproject.toml"],
+  "python.analysis.typeCheckingMode": "off",
+
+  // Line endings and whitespace, matching .gitattributes and .editorconfig.
+  "files.eol": "\n",
+  "files.encoding": "utf8",
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false
+  },
+
+  // Hide generated files.
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.mypy_cache": true,
+    "**/.ruff_cache": true,
+    ".coverage": true,
+    "htmlcov": true
+  },
+  "search.exclude": {
+    "**/.venv": true,
+    "uv.lock": true
+  }
+}
